@@ -1,8 +1,5 @@
 import React from "react";
 
-const sectionStyle: React.CSSProperties = {
-  marginBottom: "32px",
-};
 const h2Style: React.CSSProperties = {
   fontSize: "1.3rem",
   borderBottom: "2px solid #2e86c1",
@@ -15,30 +12,6 @@ const h3Style: React.CSSProperties = {
   margin: "16px 0 8px",
   color: "#2e86c1",
 };
-const tableStyle: React.CSSProperties = {
-  width: "100%",
-  borderCollapse: "collapse",
-  marginBottom: "12px",
-  fontSize: "0.9rem",
-};
-const thStyle: React.CSSProperties = {
-  background: "#f0f4f8",
-  padding: "10px 12px",
-  textAlign: "left",
-  border: "1px solid #ddd",
-  fontWeight: "bold",
-};
-const tdStyle: React.CSSProperties = {
-  padding: "10px 12px",
-  border: "1px solid #ddd",
-};
-const codeStyle: React.CSSProperties = {
-  background: "#f5f5f5",
-  padding: "2px 6px",
-  borderRadius: "3px",
-  fontSize: "0.85rem",
-  fontFamily: "monospace",
-};
 const boxStyle: React.CSSProperties = {
   background: "#f8f9fa",
   border: "1px solid #e0e0e0",
@@ -46,9 +19,36 @@ const boxStyle: React.CSSProperties = {
   padding: "16px",
   marginBottom: "12px",
   fontSize: "0.9rem",
-  lineHeight: 1.7,
+  lineHeight: 1.8,
 };
-const alertStyle: React.CSSProperties = {
+const numStyle: React.CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "24px",
+  height: "24px",
+  borderRadius: "50%",
+  background: "#2e86c1",
+  color: "#fff",
+  fontSize: "0.8rem",
+  fontWeight: "bold",
+  marginRight: "8px",
+  flexShrink: 0,
+};
+const stepStyle: React.CSSProperties = {
+  display: "flex",
+  alignItems: "flex-start",
+  marginBottom: "10px",
+};
+const tipStyle: React.CSSProperties = {
+  background: "#e8f4fd",
+  border: "1px solid #b3d9f2",
+  borderRadius: "6px",
+  padding: "12px 16px",
+  marginBottom: "12px",
+  fontSize: "0.9rem",
+};
+const warnStyle: React.CSSProperties = {
   background: "#fff3cd",
   border: "1px solid #ffc107",
   borderRadius: "6px",
@@ -56,206 +56,133 @@ const alertStyle: React.CSSProperties = {
   marginBottom: "12px",
   fontSize: "0.9rem",
 };
+const sectionStyle: React.CSSProperties = { marginBottom: "36px" };
 
 const GuideViewComponent: React.FC = () => {
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "40px 20px", lineHeight: 1.7 }}>
-      <h1 style={{ fontSize: "1.8rem", marginBottom: "8px" }}>操作ガイド・仕様書</h1>
+    <div style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 20px", lineHeight: 1.7 }}>
+      <h1 style={{ fontSize: "1.8rem", marginBottom: "8px" }}>管理画面 操作ガイド</h1>
       <p style={{ color: "#666", marginBottom: "32px" }}>
-        車買取一括査定サイトの管理画面操作手順とシステム仕様
+        車買取一括査定サイトの管理・運用手順をまとめています。
       </p>
 
-      {/* サイト概要 */}
+      {/* 全体の流れ */}
       <div style={sectionStyle}>
-        <h2 style={h2Style}>1. サイト概要</h2>
+        <h2 style={h2Style}>全体の流れ</h2>
         <div style={boxStyle}>
-          <strong>目的：</strong>ユーザーが車の情報と個人情報を入力し、複数の買取業者に一括で査定依頼を送るリードジェネレーションサイト<br />
-          <strong>収益モデル：</strong>業者からの送客手数料（CPA）<br />
-          <strong>技術スタック：</strong>Next.js 15 + Payload CMS 3 + SQLite
-        </div>
-
-        <h3 style={h3Style}>URL一覧</h3>
-        <table style={tableStyle}>
-          <thead>
-            <tr>
-              <th style={thStyle}>ページ</th>
-              <th style={thStyle}>URL</th>
-              <th style={thStyle}>説明</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style={tdStyle}>トップページ</td>
-              <td style={tdStyle}><span style={codeStyle}>https://220.158.16.69:4002/</span></td>
-              <td style={tdStyle}>査定フォーム付きLP</td>
-            </tr>
-            <tr>
-              <td style={tdStyle}>完了ページ</td>
-              <td style={tdStyle}><span style={codeStyle}>/complete?dealers=N</span></td>
-              <td style={tdStyle}>査定依頼送信後の確認画面</td>
-            </tr>
-            <tr>
-              <td style={tdStyle}>管理画面</td>
-              <td style={tdStyle}><span style={codeStyle}>https://220.158.16.69:4002/admin</span></td>
-              <td style={tdStyle}>Payload CMS管理画面</td>
-            </tr>
-            <tr>
-              <td style={tdStyle}>REST API</td>
-              <td style={tdStyle}><span style={codeStyle}>/api/[collection]</span></td>
-              <td style={tdStyle}>各コレクションのCRUD API</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      {/* ユーザーの査定フロー */}
-      <div style={sectionStyle}>
-        <h2 style={h2Style}>2. ユーザーの査定フロー</h2>
-        <div style={boxStyle}>
-          <strong>Step 1.</strong> トップページで車情報を入力（メーカー → 車種 → 年式 → 走行距離 → 状態）<br />
-          <strong>Step 2.</strong> 個人情報を入力（氏名・電話番号・メール・郵便番号）<br />
-          <strong>Step 3.</strong> 「無料で査定を依頼する」ボタンをクリック<br />
-          <strong>Step 4.</strong> システムがリードをDBに保存し、有効な業者（最大10社）に紐付け<br />
-          <strong>Step 5.</strong> 完了ページに「○社に査定依頼しました」と表示
-        </div>
-        <div style={alertStyle}>
-          <strong>⚠ 現在の制限：</strong>業者へのメール通知・エリアマッチング・リード上限チェックは未実装。リードはDB保存のみ。
+          <div style={stepStyle}><span style={numStyle}>1</span><span>お客様がサイトで車情報・個人情報を入力して査定依頼</span></div>
+          <div style={stepStyle}><span style={numStyle}>2</span><span>登録済みの買取業者にメールで自動通知（最大10社）</span></div>
+          <div style={stepStyle}><span style={numStyle}>3</span><span>お客様にも確認メールが届く</span></div>
+          <div style={stepStyle}><span style={numStyle}>4</span><span>各業者がお客様に連絡・査定額を提示</span></div>
+          <div style={stepStyle}><span style={numStyle}>5</span><span>管理画面でリードのステータスを更新して進捗管理</span></div>
         </div>
       </div>
 
-      {/* 管理画面操作 */}
+      {/* リードの確認・管理 */}
       <div style={sectionStyle}>
-        <h2 style={h2Style}>3. 管理画面の操作手順</h2>
-
-        <h3 style={h3Style}>3-1. ログイン</h3>
+        <h2 style={h2Style}>リード（査定依頼）の確認・管理</h2>
         <div style={boxStyle}>
-          <span style={codeStyle}>https://220.158.16.69:4002/admin</span> にアクセス<br />
-          Email: <span style={codeStyle}>admin@car-satei.jp</span><br />
-          Password: <span style={codeStyle}>admin1234</span>
+          <div style={stepStyle}><span style={numStyle}>1</span><span>左メニューの「<strong>Leads</strong>」をクリック</span></div>
+          <div style={stepStyle}><span style={numStyle}>2</span><span>一覧から確認したいリードをクリック</span></div>
+          <div style={stepStyle}><span style={numStyle}>3</span><span>車両情報・お客様情報・送信先業者を確認</span></div>
+          <div style={stepStyle}><span style={numStyle}>4</span><span>「ステータス」を進捗に合わせて更新して保存</span></div>
         </div>
 
-        <h3 style={h3Style}>3-2. リード（査定依頼）の確認</h3>
+        <h3 style={h3Style}>ステータスの意味</h3>
         <div style={boxStyle}>
-          左メニュー「<strong>Leads</strong>」→ 一覧画面<br />
-          各リードをクリックすると詳細を確認可能：<br />
-          - お客様名・連絡先・車情報<br />
-          - 送信先業者<br />
-          - ステータス（新規 → 送信済み → 対応中 → 成約/キャンセル）<br /><br />
-          <strong>ステータスの運用：</strong><br />
-          - <strong>新規</strong>：フォーム送信直後<br />
-          - <strong>送信済み</strong>：業者に紐付け完了<br />
-          - <strong>対応中</strong>：業者が顧客と連絡中（手動更新）<br />
-          - <strong>成約</strong>：売却完了（手動更新）<br />
-          - <strong>キャンセル</strong>：顧客がキャンセル（手動更新）
+          <strong>新規</strong> — フォーム送信直後（業者への通知前）<br />
+          <strong>送信済み</strong> — 業者にメール通知完了<br />
+          <strong>対応中</strong> — 業者がお客様と連絡中<br />
+          <strong>成約</strong> — 売却が成立した<br />
+          <strong>キャンセル</strong> — お客様がキャンセルした
         </div>
-
-        <h3 style={h3Style}>3-3. 買取業者の管理</h3>
-        <div style={boxStyle}>
-          左メニュー「<strong>Dealers</strong>」→ 一覧画面<br /><br />
-          <strong>業者の追加：</strong>右上「Create New」→ 以下を入力<br />
-          - 会社名（必須）・担当者名・メール（必須）・電話番号<br />
-          - 対応エリア（複数選択可：北海道/東北/関東/中部/近畿/中国/四国/九州・沖縄）<br />
-          - 有効チェック（OFFにするとリード配信停止）<br />
-          - 1日の最大リード数（デフォルト: 10）<br /><br />
-          <strong>業者の停止：</strong>編集画面で「有効」のチェックを外して保存
-        </div>
-
-        <h3 style={h3Style}>3-4. メーカー・車種の管理</h3>
-        <div style={boxStyle}>
-          <strong>メーカー追加：</strong>「Car Makers」→「Create New」<br />
-          - メーカー名（日本語）・メーカー名（英語）・表示順<br /><br />
-          <strong>車種追加：</strong>「Car Models」→「Create New」<br />
-          - 車種名・メーカー（プルダウン選択）・ボディタイプ<br /><br />
-          ※ メーカーを先に登録してから車種を追加してください
-        </div>
-
-        <h3 style={h3Style}>3-5. コンテンツページの管理</h3>
-        <div style={boxStyle}>
-          「<strong>Pages</strong>」→ SEO用の記事ページを作成可能<br />
-          - タイトル・スラッグ（URL）・本文（リッチテキスト）・メタディスクリプション
+        <div style={tipStyle}>
+          <strong>ポイント：</strong>ステータスを「対応中」→「成約」に変更することで、成約率を把握できます。定期的に更新しましょう。
         </div>
       </div>
 
-      {/* データ構造 */}
+      {/* 買取業者の管理 */}
       <div style={sectionStyle}>
-        <h2 style={h2Style}>4. データ構造（コレクション一覧）</h2>
-        <table style={tableStyle}>
-          <thead>
-            <tr>
-              <th style={thStyle}>コレクション</th>
-              <th style={thStyle}>スラッグ</th>
-              <th style={thStyle}>説明</th>
-              <th style={thStyle}>公開API</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td style={tdStyle}>Users</td><td style={tdStyle}>users</td><td style={tdStyle}>管理者アカウント</td><td style={tdStyle}>認証必須</td></tr>
-            <tr><td style={tdStyle}>Car Makers</td><td style={tdStyle}>car-makers</td><td style={tdStyle}>自動車メーカー</td><td style={tdStyle}>読み取り公開</td></tr>
-            <tr><td style={tdStyle}>Car Models</td><td style={tdStyle}>car-models</td><td style={tdStyle}>車種マスタ</td><td style={tdStyle}>読み取り公開</td></tr>
-            <tr><td style={tdStyle}>Dealers</td><td style={tdStyle}>dealers</td><td style={tdStyle}>買取業者</td><td style={tdStyle}>認証必須</td></tr>
-            <tr><td style={tdStyle}>Leads</td><td style={tdStyle}>leads</td><td style={tdStyle}>査定依頼（リード）</td><td style={tdStyle}>認証必須</td></tr>
-            <tr><td style={tdStyle}>Pages</td><td style={tdStyle}>pages</td><td style={tdStyle}>コンテンツページ</td><td style={tdStyle}>認証必須</td></tr>
-          </tbody>
-        </table>
-      </div>
+        <h2 style={h2Style}>買取業者の管理</h2>
 
-      {/* 技術仕様 */}
-      <div style={sectionStyle}>
-        <h2 style={h2Style}>5. 技術仕様</h2>
-        <table style={tableStyle}>
-          <thead>
-            <tr><th style={thStyle}>項目</th><th style={thStyle}>内容</th></tr>
-          </thead>
-          <tbody>
-            <tr><td style={tdStyle}>フレームワーク</td><td style={tdStyle}>Next.js 15.5 (App Router)</td></tr>
-            <tr><td style={tdStyle}>CMS</td><td style={tdStyle}>Payload CMS v3</td></tr>
-            <tr><td style={tdStyle}>データベース</td><td style={tdStyle}>SQLite (libsql)</td></tr>
-            <tr><td style={tdStyle}>サーバー</td><td style={tdStyle}>220.158.16.69 (Ubuntu 25.04)</td></tr>
-            <tr><td style={tdStyle}>Node.js</td><td style={tdStyle}>v22</td></tr>
-            <tr><td style={tdStyle}>内部ポート</td><td style={tdStyle}>4003 (Next.js)</td></tr>
-            <tr><td style={tdStyle}>外部ポート</td><td style={tdStyle}>4002 (nginx SSL)</td></tr>
-            <tr><td style={tdStyle}>プロジェクトパス</td><td style={tdStyle}><span style={codeStyle}>/root/car-satei/</span></td></tr>
-            <tr><td style={tdStyle}>DBファイル</td><td style={tdStyle}><span style={codeStyle}>/root/car-satei/car-satei.db</span></td></tr>
-            <tr><td style={tdStyle}>systemdサービス</td><td style={tdStyle}><span style={codeStyle}>car-satei.service</span></td></tr>
-            <tr><td style={tdStyle}>GitHub</td><td style={tdStyle}><span style={codeStyle}>ryosukeanzai/car-bulk-appraisal</span></td></tr>
-          </tbody>
-        </table>
+        <h3 style={h3Style}>業者を追加する</h3>
+        <div style={boxStyle}>
+          <div style={stepStyle}><span style={numStyle}>1</span><span>左メニューの「<strong>Dealers</strong>」をクリック</span></div>
+          <div style={stepStyle}><span style={numStyle}>2</span><span>右上の「<strong>Create New</strong>」をクリック</span></div>
+          <div style={stepStyle}><span style={numStyle}>3</span><span>以下を入力：</span></div>
+          <div style={{ paddingLeft: "36px" }}>
+            ・<strong>会社名</strong>（必須）<br />
+            ・<strong>担当者名</strong><br />
+            ・<strong>メールアドレス</strong>（必須）— 査定依頼の通知先<br />
+            ・<strong>電話番号</strong><br />
+            ・<strong>対応エリア</strong>（複数選択可）<br />
+            ・<strong>有効</strong> — チェックが入っている業者にのみリードが送られます<br />
+            ・<strong>1日の最大リード数</strong>
+          </div>
+          <div style={{ ...stepStyle, marginTop: "10px" }}><span style={numStyle}>4</span><span>「Save」で保存</span></div>
+        </div>
 
-        <h3 style={h3Style}>サーバー操作コマンド</h3>
-        <div style={{ ...boxStyle, fontFamily: "monospace", whiteSpace: "pre-line" }}>
-{`# サービス再起動
-systemctl restart car-satei
+        <h3 style={h3Style}>業者を一時停止する</h3>
+        <div style={boxStyle}>
+          業者の編集画面で「<strong>有効</strong>」のチェックを外して保存すると、その業者にはリードが配信されなくなります。再開する場合はチェックを入れ直してください。
+        </div>
 
-# ログ確認
-journalctl -u car-satei -f
-
-# 再ビルド（コード変更後）
-cd /root/car-satei
-NODE_OPTIONS="--no-deprecation --max-old-space-size=1024" npx next build
-systemctl restart car-satei
-
-# Git push
-cd /root/car-satei
-git add -A && git commit -m "変更内容" && git push`}
+        <div style={warnStyle}>
+          <strong>注意：</strong>メールアドレスが間違っていると業者に通知が届きません。登録時に必ず確認してください。
         </div>
       </div>
 
-      {/* 未実装機能 */}
+      {/* メーカー・車種の管理 */}
       <div style={sectionStyle}>
-        <h2 style={h2Style}>6. 未実装・今後の開発予定</h2>
-        <table style={tableStyle}>
-          <thead>
-            <tr><th style={thStyle}>機能</th><th style={thStyle}>状態</th><th style={thStyle}>説明</th></tr>
-          </thead>
-          <tbody>
-            <tr><td style={tdStyle}>業者へのメール通知</td><td style={tdStyle}>未実装</td><td style={tdStyle}>リード発生時に業者にメール送信</td></tr>
-            <tr><td style={tdStyle}>エリアマッチング</td><td style={tdStyle}>未実装</td><td style={tdStyle}>郵便番号→地域で対応業者をフィルタ</td></tr>
-            <tr><td style={tdStyle}>リード上限チェック</td><td style={tdStyle}>未実装</td><td style={tdStyle}>1日の最大リード数を超えたら配信停止</td></tr>
-            <tr><td style={tdStyle}>ユーザー確認メール</td><td style={tdStyle}>未実装</td><td style={tdStyle}>「査定依頼を受け付けました」メール</td></tr>
-            <tr><td style={tdStyle}>買取相場ページ</td><td style={tdStyle}>未実装</td><td style={tdStyle}>車種別の相場情報（SEO集客用）</td></tr>
-            <tr><td style={tdStyle}>独自ドメイン</td><td style={tdStyle}>未設定</td><td style={tdStyle}>現在はIPアドレス直接アクセス</td></tr>
-          </tbody>
-        </table>
+        <h2 style={h2Style}>メーカー・車種の管理</h2>
+
+        <h3 style={h3Style}>メーカーを追加する</h3>
+        <div style={boxStyle}>
+          <div style={stepStyle}><span style={numStyle}>1</span><span>左メニューの「<strong>Car Makers</strong>」→「Create New」</span></div>
+          <div style={stepStyle}><span style={numStyle}>2</span><span>メーカー名を入力（例：トヨタ）</span></div>
+          <div style={stepStyle}><span style={numStyle}>3</span><span>表示順の数字を入力（小さいほど上に表示）</span></div>
+          <div style={stepStyle}><span style={numStyle}>4</span><span>「Save」で保存</span></div>
+        </div>
+
+        <h3 style={h3Style}>車種を追加する</h3>
+        <div style={boxStyle}>
+          <div style={stepStyle}><span style={numStyle}>1</span><span>左メニューの「<strong>Car Models</strong>」→「Create New」</span></div>
+          <div style={stepStyle}><span style={numStyle}>2</span><span>車種名を入力（例：プリウス）</span></div>
+          <div style={stepStyle}><span style={numStyle}>3</span><span>メーカーをプルダウンから選択</span></div>
+          <div style={stepStyle}><span style={numStyle}>4</span><span>ボディタイプを選択</span></div>
+          <div style={stepStyle}><span style={numStyle}>5</span><span>「Save」で保存</span></div>
+        </div>
+
+        <div style={tipStyle}>
+          <strong>ポイント：</strong>メーカーを先に登録してから車種を追加してください。車種登録時にメーカーを選択する必要があります。
+        </div>
+      </div>
+
+      {/* メール通知について */}
+      <div style={sectionStyle}>
+        <h2 style={h2Style}>メール通知について</h2>
+        <div style={boxStyle}>
+          査定依頼が入ると、以下のメールが自動送信されます：<br /><br />
+          <strong>1. 業者向け通知メール</strong><br />
+          有効な全業者に、お客様の車両情報と連絡先を記載したメールが届きます。<br /><br />
+          <strong>2. お客様向け確認メール</strong><br />
+          お客様に「○社に査定依頼しました」という確認メールが届きます。
+        </div>
+        <div style={warnStyle}>
+          <strong>注意：</strong>業者のメールアドレスが正しくない場合、通知は届きません。リードが来ているのに連絡がないと業者から言われた場合は、メールアドレスを確認してください。
+        </div>
+      </div>
+
+      {/* コンテンツページ */}
+      <div style={sectionStyle}>
+        <h2 style={h2Style}>コンテンツページの管理</h2>
+        <div style={boxStyle}>
+          左メニューの「<strong>Pages</strong>」から、サイトに掲載する記事ページを作成・編集できます。<br /><br />
+          <div style={stepStyle}><span style={numStyle}>1</span><span>「Create New」をクリック</span></div>
+          <div style={stepStyle}><span style={numStyle}>2</span><span>タイトル・スラッグ（URL）・本文を入力</span></div>
+          <div style={stepStyle}><span style={numStyle}>3</span><span>メタディスクリプション（検索結果に表示される説明文）を入力</span></div>
+          <div style={stepStyle}><span style={numStyle}>4</span><span>「Save」で保存</span></div>
+        </div>
       </div>
 
       <div style={{ textAlign: "center", color: "#aaa", fontSize: "0.85rem", marginTop: "40px", paddingTop: "20px", borderTop: "1px solid #eee" }}>
