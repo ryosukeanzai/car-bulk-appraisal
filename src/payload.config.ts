@@ -17,6 +17,15 @@ const dirname = path.dirname(filename);
 export default buildConfig({
   admin: {
     user: Users.slug,
+    components: {
+      beforeDashboard: ["@/components/GuideLink"],
+      views: {
+        guide: {
+          Component: "@/components/GuideView",
+          path: "/guide",
+        },
+      },
+    },
   },
   collections: [Users, CarMakers, CarModels, Dealers, Leads, Pages],
   editor: lexicalEditor(),
