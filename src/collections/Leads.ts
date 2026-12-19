@@ -3,6 +3,7 @@ import type { CollectionConfig } from "payload";
 export const Leads: CollectionConfig = {
   slug: "leads",
   admin: { useAsTitle: "customerName" },
+  labels: { singular: "査定依頼", plural: "査定依頼" },
   fields: [
     { name: "customerName", type: "text", required: true, label: "お客様名" },
     { name: "email", type: "email", required: true, label: "メールアドレス" },
@@ -11,7 +12,7 @@ export const Leads: CollectionConfig = {
     { name: "maker", type: "relationship", relationTo: "car-makers", label: "メーカー" },
     { name: "model", type: "relationship", relationTo: "car-models", label: "車種" },
     { name: "year", type: "number", label: "年式" },
-    { name: "mileage", type: "number", label: "走行距離(km)" },
+    { name: "mileage", type: "number", label: "走行距離（km）" },
     { name: "condition", type: "select", label: "車の状態", options: [
       { label: "非常に良い", value: "excellent" },
       { label: "良い", value: "good" },

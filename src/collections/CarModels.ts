@@ -3,6 +3,7 @@ import type { CollectionConfig } from "payload";
 export const CarModels: CollectionConfig = {
   slug: "car-models",
   admin: { useAsTitle: "name" },
+  labels: { singular: "車種", plural: "車種" },
   access: {
     read: () => true,
   },

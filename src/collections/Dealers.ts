@@ -3,6 +3,7 @@ import type { CollectionConfig } from "payload";
 export const Dealers: CollectionConfig = {
   slug: "dealers",
   admin: { useAsTitle: "companyName" },
+  labels: { singular: "買取業者", plural: "買取業者" },
   fields: [
     { name: "companyName", type: "text", required: true, label: "会社名" },
     { name: "contactName", type: "text", label: "担当者名" },
